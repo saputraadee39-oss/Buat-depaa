@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Buat Depa 🤍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root { --warna-bg: #fff0f3; --warna-utama: #ff758f; }
+        body { background-color: var(--warna-bg); font-family: 'Quicksand', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        #body-content { text-align: center; opacity: 0; transition: all 1.5s ease; }
+        .container { background: white; padding: 40px 20px; border-radius: 30px; box-shadow: 0 15px 35px rgba(255, 117, 143, 0.2); max-width: 350px; margin: 20px; border: 2px solid #ffafcc; position: relative; z-index: 10; }
+        h1 { font-family: 'Pacifico', cursive; color: var(--warna-utama); font-size: 2.2em; margin-bottom: 10px; }
+        p { font-size: 1.1em; color: #594e50; line-height: 1.6; }
+        .tombol { background-color: var(--warna-utama); color: white; border: none; padding: 15px 30px; border-radius: 50px; font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 117, 143, 0.4); margin-top: 25px; transition: 0.3s; }
+        .tombol:hover { transform: scale(1.1); }
+        .heart { position: fixed; top: -20px; font-size: 20px; color: var(--warna-utama); z-index: 1; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+        .gif-stiker { width: 150px; height: 150px; object-fit: contain; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 100; display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <img src="https://media.tenor.com/On7Vkv9Zmi8AAAAi/milk-and-mocha.gif" width="120" style="margin-bottom: 20px;">
+        <h2 style="color: #ff758f; text-align: center; padding: 0 20px;">Halo Depa, ada pesan spesial...</h2>
+        <p style="color: #888;">(Nyalakan volume suara ya ✨)</p>
+        <button class="tombol" onclick="mulai()">Klik untuk Buka 🤍</button>
+    </div>
+
+    <div id="body-content">
+        <div class="container">
+            <img class="gif-stiker" src="https://media.tenor.com/v6aOebdclvW7kX9T3A/giphy.gif" alt="Stiker Lucu">
+            <h1>Happy Valentine!</h1>
+            <p>Hai <b>Depa</b> sayang...<br>Terima kasih sudah ada di hidupku. Bergemalah selamanya di hatiku ya! ❤️</p>
+            <button class="tombol" onclick="suratCinta()">Buka Suratnya</button>
+        </div>
+    </div>
+
+    <audio id="musik" loop>
+        <source src="https://files.catbox.moe/5atitj.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function mulai() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('body-content').style.opacity = '1';
+            
+            var audio = document.getElementById("musik");
+            audio.play().catch(function(error) {
+                console.log("Autoplay dicegah oleh browser, tapi tenang sudah dihandle klik.");
+            });
+
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '🤍';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        async function suratCinta() {
+            const { value: confirm } = await Swal.fire({
+                title: 'Buat Depa Sayang...',
+                text: 'Maukah kamu janji untuk tetap sama ade terus?',
+                imageUrl: 'https://media.tenor.com/A6pXm_S967AAAAAi/love-kisses.gif',
+                imageWidth: 150,
+                showCancelButton: true,
+                confirmButtonText: 'Janji depaa! 🤍',
+                cancelButtonText: 'Nggak',
+                confirmButtonColor: '#ff758f',
+            });
+
+            if (confirm) {
+                Swal.fire({
+                    title: 'Yeayyy! semoga sukses depa 🤍',
+                    text: 'I Love You Selamanya, Depa!',
+                    imageUrl: 'https://media.tenor.com/UfBf_uXf960AAAAi/love-hug.gif',
+                    imageWidth: 150,
+                    confirmButtonColor: '#ff758f'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
